@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Activity, Plus, RefreshCw, Search, ShieldCheck, Trash2, Pencil, X, Ticket, ChevronLeft, ChevronRight } from "lucide-react";
 const blank = { short_description: "", description: "", priority: "3", category: "inquiry" };
 async function api(url, options = {}) {
-  const r = await fetch(url, { ...options, headers: { ...(options.body ? { "Content-Type": "application/json" } : {}), ...options.headers } });
+  const r = await fetch(url, { ...options, headers: { Accept: "application/json", ...(options.body ? { "Content-Type": "application/json" } : {}), ...options.headers } });
   const d = r.status === 204 ? {} : await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(d.error || d.message || `HTTP ${r.status}`);
   return d;

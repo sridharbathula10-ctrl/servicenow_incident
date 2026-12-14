@@ -162,4 +162,8 @@ app.delete("/api/incidents/:sysId", async (req, res) => {
   } catch (e) { sendError(res, e); }
 });
 
-app.listen(PORT, () => console.log(`Backend on http://localhost:${PORT}; ServiceNow: ${INSTANCE}`));
+if (process.env.NODE_ENV !== "production") {
+  app.listen(PORT, () => console.log(`Backend on http://localhost:${PORT}; ServiceNow: ${INSTANCE}`));
+}
+
+export default app;

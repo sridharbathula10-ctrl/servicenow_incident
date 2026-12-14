@@ -42,5 +42,8 @@ The Password grant sends the ServiceNow username and password from the backend e
 
 All Incident Table API requests include `Authorization: Bearer <access_token>` on the server.
 
+## Deploy to Vercel
+The repository includes a Vercel function at `api/index.js` that serves the Express API. In Vercel Project Settings → Environment Variables, add `SERVICENOW_INSTANCE`, `SERVICENOW_CLIENT_ID`, `SERVICENOW_CLIENT_SECRET`, `SERVICENOW_USERNAME`, `SERVICENOW_PASSWORD`, and `OAUTH_GRANT_TYPE=password`, then redeploy. Do not add these as `VITE_` variables. A missing variable causes the API to return HTTP 500; an OAuth 401 means ServiceNow rejected the credentials or OAuth client/grant configuration. Check the function logs to distinguish the two.
+
 ## Permissions
 The OAuth integration user must have appropriate Incident table ACL permissions for read, create, update and delete. A 403 usually indicates a role, ACL, or REST access policy issue. Delete is destructive; test with a non-production record first.
